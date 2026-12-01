@@ -9,6 +9,8 @@ tags = ["funding statements"]
 media = ""
 +++
 
+High-quality information about who funds research is something the scholarly communications community has been trying to build for many years. Advances in AI/ML are making it much easier for us to extract this information yet there are systemic hurdles to ensuring these new tools and systems are available to us all. COMET is closing this gap with open benchmarks and methods. 
+
 <!--more-->
 
 
