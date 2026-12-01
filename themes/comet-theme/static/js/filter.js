@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch(indexLocation)
     .then(response => response.json())
     .then(data => {
-      allPosts = data.filter(post => !post.featured);
+      allPosts = data;
       const appliedFromUrl = initFiltersFromURL();
       applyFilters();
       if (appliedFromUrl) {
@@ -136,6 +136,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function applyFilters() {
     let filteredResults = allPosts;
+    if (filterState.selectedCategory === "all" &&
+        filterState.selectedTag === "all" &&
+        filterState.selectedAuthor === "all") {
+      filteredResults = allPosts.filter(post => !post.featured);
+    }
 
     if (filterState.selectedTag !== "all") {
       filteredResults = filteredResults.filter(post => {
