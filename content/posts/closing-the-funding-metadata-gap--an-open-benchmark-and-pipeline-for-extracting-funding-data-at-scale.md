@@ -1,12 +1,13 @@
 +++
 date = "2026-12-01"
-draft = true
+draft = false
 title = "Closing the Funding Metadata Gap: An Open Benchmark and Pipeline for Extracting Funding Data at Scale"
 slug = "closing-the-funding-metadata-gap:-an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale"
 authors = ["Adam Buttrick"]
 categories = ["Results & Impact"]
 tags = ["funding statements"]
-media = ""
+media = "/images/blog/dunes-dawn.jpg"
+featured = true
 +++
 
 High-quality information about who funds research is something the scholarly communications community has been trying to build for many years. Advances in AI/ML are making it much easier for us to extract this information yet there are systemic hurdles to ensuring these new tools and systems are available to us all. COMET is closing this gap with open benchmarks and methods. 
