@@ -42,17 +42,17 @@ A funding statement is usually a few sentences within a document that can run to
 
 This method recovers funding statements with an F1 of about 0.95 under lenient matching, allowing the next stage to receive a short statement input instead of the full text of the work.
 
-![](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-extract-wf.png)
+![Funding statement extraction: ModernBERT window classifier, ModernBERT span head, optional Qwen3-4B cleaner; lenient F1 ≈0.95](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-extract-wf.png)
 
 ### Parsing the statement into structured metadata
 
 With the statement isolated, a small open-weight model turns each statement into JSON listing each funder with its award IDs, scheme, and award title. We trained this in two steps: supervised fine-tuning on thousands of statement–JSON pairs, then reinforcement learning using an algorithm based on Group Relative Policy Optimization (GRPO). In reinforcement learning the model makes several attempts per statement, and attempts that beat the group average are reinforced.
 
-![](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-parse-wf.png)
+![GRPO training loop: 8 rollouts per funding statement are scored; the model updates by each reward minus the 0.60 group mean](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-parse-wf.png)
 
 The reward weights funder names most heavily, with some fuzzy matching. Award IDs earn the most credit when nested under the right funder, and partial credit when attached to the wrong one.
 
-![](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-parse-reward-function.png)
+![Funding-parsing reward: weighted F0.5 for funder names, award IDs by funder and IDs anywhere; example rollout scores 0.78](/images/blog/closing-the-funding-metadata-gap--an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale/funding-statements-parse-reward-function.png)
 
 On our held-out benchmark the parser reaches:
 
