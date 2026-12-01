@@ -5,7 +5,7 @@ title = "Closing the Funding Metadata Gap: An Open Benchmark and Pipeline for Ex
 slug = "closing-the-funding-metadata-gap:-an-open-benchmark-and-pipeline-for-extracting-funding-data-at-scale"
 authors = ["Adam Buttrick"]
 categories = ["Results & Impact"]
-tags = [""]
+tags = ["funding statements"]
 media = ""
 +++
 
